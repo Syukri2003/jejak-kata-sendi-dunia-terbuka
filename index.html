@@ -62,7 +62,7 @@ a{color:#096357}
 #prompt{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fffbeb;border:3px solid #0f463e;border-radius:34px;padding:8px 20px 8px 10px;box-shadow:0 5px 0 #0d3b36;font-size:17px;pointer-events:auto;cursor:pointer;max-width:min(92vw,520px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #prompt b.key{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(#ffe066,#ffb020);border:3px solid #68351d;color:#502814;font-size:18px;box-shadow:0 3px #68351d;flex:none}
 #prompt.locked{filter:grayscale(.5);opacity:.92}
-#toast{position:absolute;left:50%;top:76px;transform:translateX(-50%) translateY(-10px);background:#0f463e;color:#fffbeb;border:3px solid #ffd94a;border-radius:18px;padding:8px 18px;font:800 16px "Baloo 2",sans-serif;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast{position:absolute;left:50%;top:auto;bottom:96px;transform:translateX(-50%) translateY(10px);background:#0f463e;color:#fffbeb;border:3px solid #ffd94a;border-radius:18px;padding:8px 18px;font:800 16px "Baloo 2",sans-serif;opacity:0;transition:.25s;pointer-events:none;max-width:min(70vw,660px);text-align:center;z-index:6}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* touch controls */
@@ -217,7 +217,7 @@ th,td{border-bottom:2px solid #cfe7dd;padding:6px 8px;text-align:left}
   #acts #bJump{width:54px;height:54px;font-size:12px}
   #prompt{bottom:14px;font-size:14px;padding:6px 14px 6px 7px}
   #prompt b.key{width:28px;height:28px;font-size:14px}
-  #toast{top:54px;font-size:14px;padding:6px 14px}
+  #toast{top:auto;bottom:66px;font-size:13px;padding:5px 12px;max-width:min(58vw,520px)}
   .card{padding:10px 16px 12px;border-radius:20px}
   .card h2{font-size:22px;margin:2px 0 6px}
   .card nav{margin-bottom:2px}
