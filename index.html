@@ -103,6 +103,7 @@ a{color:#096357}
 .card p{margin:8px 0}
 .card .lead{font-size:18px}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0 4px}
+#panel .card .row.sticky{position:sticky;bottom:0;background:#fffbeb;padding:8px 0 4px;margin:6px 0 0;z-index:2;border-top:2px solid #e6dcc0;box-shadow:0 -8px 10px -8px #b9ad8e}
 .note{padding:14px;background:#dbf5ea;border-radius:16px;margin:14px 0;text-align:left;font-size:17px}
 .note.retry{background:#ffe9df}
 .note.right{background:#d6f7dc}
@@ -190,9 +191,56 @@ th,td{border-bottom:2px solid #cfe7dd;padding:6px 8px;text-align:left}
 #panel .fixbox input{flex:1;min-width:0}
 @media(max-width:550px){.grid{grid-template-columns:1fr}.comic{display:grid}.comic article{display:flex;align-items:center}.comic article div{width:34%;flex:none;border:0;border-right:3px solid #153e43;align-self:stretch}.comic article p{font-size:14px}}
 
+/* ============ PUTAR KE LANDSKAP ============ */
+#rotate{position:fixed;inset:0;z-index:95;background:#0b2c4aee;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fffbe4}
+#rotate .rin{max-width:360px}
+#rotate .ricon{display:block;font-size:64px;animation:rotHint 1.6s ease-in-out infinite alternate}
+@keyframes rotHint{from{transform:rotate(0)}to{transform:rotate(-90deg)}}
+#rotate b{display:block;font:800 24px "Baloo 2",sans-serif;margin:10px 0 4px}
+#rotate p{font-size:14px;margin:0 0 14px;opacity:.9}
+#rotate .rbtns{display:flex;flex-direction:column;gap:10px;align-items:center}
+
 #pchip{cursor:pointer}
 #minimap{width:166px;height:166px;border-radius:50%;border:3px solid #0f463e;box-shadow:0 4px 0 #0d3b36;background:#4aa8d8;pointer-events:auto;cursor:pointer}
 @media(max-width:760px){#minimap{width:104px;height:104px}.hud-tr .btns button{padding:7px 9px;font-size:13px}#pchip .pmeta{display:none}}
+@media(max-height:540px) and (orientation:landscape){
+  .chip{font-size:11.5px;padding:4px 9px}
+  #pchip .avatar{width:26px;height:26px}
+  #prog .bar{width:88px}
+  #minimap{width:86px;height:86px}
+  .hud-tr .btns button{padding:6px 9px;font-size:12px}
+  #joy{width:112px;height:112px;left:14px;bottom:14px}
+  #joy i{width:48px;height:48px;margin:-24px 0 0 -24px}
+  #acts{right:12px;bottom:14px;gap:8px}
+  #acts button{width:70px;height:70px;font-size:13px}
+  #acts #bJump{width:54px;height:54px;font-size:12px}
+  #prompt{bottom:14px;font-size:14px;padding:6px 14px 6px 7px}
+  #prompt b.key{width:28px;height:28px;font-size:14px}
+  #toast{top:54px;font-size:14px;padding:6px 14px}
+  .card{padding:10px 16px 12px;border-radius:20px}
+  .card h2{font-size:22px;margin:2px 0 6px}
+  .card nav{margin-bottom:2px}
+  .comic{max-width:400px;margin:6px auto}
+  .note{padding:10px 12px;font-size:15px;margin:10px 0}
+  .row{margin:8px 0 2px;gap:8px}
+  button.go{font-size:16px;padding:9px 20px}
+  .card button{padding:8px 14px;font-size:14px}
+  .gstep{padding:6px 10px;margin:5px 0}
+  .gstep p{font-size:13px}
+  .gstep h3{font-size:15px}
+  .gstep .gnum{width:28px;height:28px;font-size:14px}
+  .gbar{height:8px}
+  .sentence{font-size:18px;line-height:1.9}
+  .q{font-size:20px;margin:10px 0}
+  .passage{font-size:16px;line-height:2;padding:10px}
+  #panel{padding:6px}
+  #title{padding:34px 16px 12px}
+  .biglogo{font-size:clamp(30px,16vh,66px)}
+  .tsub{margin:2px 0 12px;font-size:15px}
+  .tnote{display:none}
+  .tbtns .go{padding:10px 24px;font-size:18px}
+}
+
 </style>
 </head>
 <body>
@@ -225,6 +273,17 @@ th,td{border-bottom:2px solid #cfe7dd;padding:6px 8px;text-align:left}
 <div id="title"></div>
 <div id="panel" hidden></div>
 <div id="bigmap" hidden></div>
+<div id="rotate" hidden>
+  <div class="rin">
+    <span class="ricon">📱</span>
+    <b>Pusingkan telefon ke landskap</b>
+    <p>Supaya dunia 3D nampak luas dan butang senang ditekan.</p>
+    <div class="rbtns">
+      <button class="go" onclick="goLandscape()">⛶ Main dalam landskap</button>
+      <button onclick="dismissRotate()">Teruskan menegak</button>
+    </div>
+  </div>
+</div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -1568,7 +1627,7 @@ function openTopic(i, step) {
       '<div class="comic">' + comic + '</div>' +
       '<div class="note">' + esc(b[5]) + '</div>' +
       '<div class="note" id="context" style="background:#fff0bf">' + contextCard(i) + '</div>' +
-      '<div class="row"><button class="go" onclick="openInvestigate(' + i + ')">Cari dan betulkan kesalahan →</button></div>' +
+      '<div class="row sticky"><button class="go" onclick="openInvestigate(' + i + ')">Cari dan betulkan kesalahan →</button></div>' +
       '</div>');
   }
 }
@@ -2060,7 +2119,7 @@ function openGuide() {
     '<small>' + (state && state.test != null ? 'Markah terkini: ' + state.test + '/10' : 'Belum diambil') + '</small></div></div>' +
     (g.target ? '<div class="note" style="background:#e4f7f1"><b>🎯 Seterusnya:</b> ' + esc(guideShort(g)) + '</div>'
               : '<div class="note right"><b>🎉 Semua langkah siap!</b> Boleh ulang kaji stesen atau cuba pentaksiran sekali lagi.</div>') +
-    '<div class="row">' + (g.target ? '<button class="go" onclick="guideGo()">🧭 Bawa saya ke lokasi</button>' : '') + '<button onclick="closePanel()">Tutup</button></div>' +
+    '<div class="row sticky">' + (g.target ? '<button class="go" onclick="guideGo()">🧭 Bawa saya ke lokasi</button>' : '') + '<button onclick="closePanel()">Tutup</button></div>' +
     '<p style="margin:4px 0 0"><small>Kawalan: WASD / kayu ria · seret tetikus · E masuk stesen · Shift lari.</small></p></div>');
 }
 function guideGo() {
@@ -2088,6 +2147,7 @@ function openMenu() {
     '<button onclick="profiles()">👤 Pilih pemain</button>' +
     '<button onclick="openTeacher()">🎓 Portal Guru</button>' +
     '<button onclick="openGuide()">🎯 Panduan misi</button>' +
+    '<button onclick="goFullscreen()">⛶ Skrin penuh</button>' +
     '<button onclick="backToTitle()">🏠 Skrin utama</button>' +
     '</div></div>');
 }
@@ -2202,6 +2262,7 @@ function startGame() {
   screen = 'world';
   $id('title').hidden = true; $id('hud').hidden = false;
   W.enabled = true; audioCtx(); startAudio(); sfx('click');
+  if (isCoarse()) { if (window.innerHeight > window.innerWidth) checkOrient(); else goLandscape(); }
   paintPlayerChip();
   syncStations();
   const g0 = guideState();
@@ -2270,6 +2331,34 @@ function bindTouch() {
   $id('prompt').addEventListener('click', promptClick);
 }
 
+/* --- landskap / skrin penuh (telefon) --- */
+let rotateOff = false;
+function isCoarse() { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } }
+function checkOrient() {
+  const rot = $id('rotate'); if (!rot) return;
+  const portrait = window.innerHeight > window.innerWidth;
+  rot.hidden = !(isCoarse() && portrait && !rotateOff);
+}
+function dismissRotate() { rotateOff = true; checkOrient(); }
+async function goLandscape() {
+  try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+  } catch (e) { }
+  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) { }
+  setTimeout(checkOrient, 300); setTimeout(checkOrient, 900);
+}
+async function goFullscreen() {
+  try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+    else if (document.exitFullscreen && document.fullscreenElement) await document.exitFullscreen();
+  } catch (e) { }
+  setTimeout(checkOrient, 300);
+}
+window.addEventListener('resize', checkOrient);
+window.addEventListener('orientationchange', () => setTimeout(checkOrient, 200));
+
 /* --- boot --- */
 document.addEventListener('pointerdown', () => { if (sfxOn) startAudio(); }, { passive: true });
 
@@ -2280,6 +2369,7 @@ function boot() {
   renderTitle();
   $id('bSnd').textContent = sfxOn ? '🔊' : '🔇';
   bindTouch();
+  checkOrient();
   W.onInteract = st => { if (screen === 'world' && $id('panel').hidden) openStation(st); };
   W.onMapToggle = () => { if (screen !== 'world') return; const bm = $id('bigmap'); if (!bm.hidden) closeBigMap(); else if ($id('panel').hidden) openMap(); };
   W.onWorldEvent = w => {
